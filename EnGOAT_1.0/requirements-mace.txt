@@ -1,0 +1,5 @@
+# Optional: grid sampling with MACE (Li+ and Na+ probes), about 2 GB. EnGOAT works without these packages;
+# only the MACE methods of the grid sampling are then unavailable. The model weights are downloaded the first time.
+# torch from PyPI is the CPU version on Windows.
+torch
+mace-torch

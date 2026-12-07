@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Installer build (the installer itself goes to the GitHub Release)
+EnGOAT_1.0/packaging/build/
+EnGOAT_1.0/packaging/dist/
+EnGOAT_1.0/packaging/Output/
+EnGOAT_1.0/packaging/.venv/
+*.exe
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# System files
+.DS_Store
+Thumbs.db

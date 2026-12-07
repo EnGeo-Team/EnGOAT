@@ -1,0 +1,13 @@
+# Python packages of EnGOAT (python install.py installs them; pip install -r requirements.txt works too).
+# The Windows installer build uses this list as well (packaging/requirements.txt).
+numpy
+scipy
+ase
+gemmi            # CIF reading
+spglib           # space groups and grid symmetry
+PySide6
+pyvista
+pyvistaqt
+matplotlib
+mendeleev
+pillow           # GIF export of the flooding animation
