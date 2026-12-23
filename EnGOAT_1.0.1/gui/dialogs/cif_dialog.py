@@ -46,6 +46,34 @@ def read_structure(CIF_file):
 
 
 
+class FittingScrollArea(QScrollArea):
+    """Scroll area that asks for the full size of its content (so the dialog opens as large as it needs, up to the
+    screen), but can shrink to a small height (then it scrolls)"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWidgetResizable(True)
+        self.setFrameShape(QFrame.NoFrame)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+
+    def sizeHint(self):
+        hint = super().sizeHint()
+        widget = self.widget()
+        if widget is not None:
+            content = widget.sizeHint()
+            hint.setHeight(content.height() + 2 * self.frameWidth())
+            hint.setWidth(max(hint.width(), content.width() + self.verticalScrollBar().sizeHint().width()))
+        return hint
+
+    def minimumSizeHint(self):
+        hint = super().minimumSizeHint()
+        widget = self.widget()
+        if widget is not None:
+            hint.setWidth(max(hint.width(), widget.minimumSizeHint().width() + self.verticalScrollBar().sizeHint().width()))
+        hint.setHeight(120)
+        return hint
+
+
 class CIFDialog(QDialog):
     RUN = 1                                         #result codes of exec()
     OPEN_RESULTS = 2
@@ -120,7 +148,10 @@ class CIFDialog(QDialog):
         self.step_label.setStyleSheet("font-weight: bold;")
         layout.addWidget(self.step_label)
         self.pages = QStackedWidget()
-        layout.addWidget(self.pages, 1)
+        #The pages scroll inside the dialog when they do not fit on the screen: the buttons below always stay visible
+        self.pages_scroll = FittingScrollArea()
+        self.pages_scroll.setWidget(self.pages)
+        layout.addWidget(self.pages_scroll, 1)
 
         grid_page = QWidget()
         page_layout = QVBoxLayout(grid_page)
@@ -342,7 +373,7 @@ class CIFDialog(QDialog):
                                     f"α = {alpha:.2f}°, β = {beta:.2f}°, γ = {gamma:.2f}°")
         self.show_structure_notes(notes)
 
-    NOTES_MAX_LINES = 6                             #taller lists of CIF messages scroll
+    NOTES_MAX_LINES = 4                             #taller lists of CIF messages scroll
 
     def show_structure_notes(self, notes):
         """The messages of reading the CIF file below the cell, at most NOTES_MAX_LINES lines high (then a scroll bar)"""
